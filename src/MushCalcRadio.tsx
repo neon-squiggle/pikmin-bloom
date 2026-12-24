@@ -39,6 +39,13 @@ import {
 } from "./mushroomCalculator";
 import { DerivedField, navbarHeight } from "./types";
 
+const calculationFieldGridSx = {
+  ...pairedFieldGridSx,
+  "& .Mui-readOnly:not(.Mui-error, .Mui-disabled) > :is(.MuiOutlinedInput-notchedOutline, .MuiPickersOutlinedInput-notchedOutline)": {
+    borderColor: "success.main",
+  },
+} as const;
+
 const getInitialState = (): NewMushroomFormState => ({
   derived: "endTime",
   mush: null,
@@ -276,7 +283,7 @@ const MushCalcRadio = ({
               onChange={handleMushChange}
             />
 
-            <Box sx={pairedFieldGridSx}>
+            <Box sx={calculationFieldGridSx}>
               <NumberSpinner
                 label="Health"
                 min={1}
@@ -300,7 +307,7 @@ const MushCalcRadio = ({
               />
             </Box>
 
-            <Box sx={pairedFieldGridSx}>
+            <Box sx={calculationFieldGridSx}>
               <DiscordTimestampField label="Start time Discord timestamp" time={startTime}>
                 <SimpleDateTimeInput
                   label="Battle start time"
